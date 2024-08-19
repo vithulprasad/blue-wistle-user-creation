@@ -9,16 +9,8 @@
       <v-text-field v-model="email" variant="outlined" type="email" hide-details color="primary" required></v-text-field>
     </v-col>
     <v-col cols="12">
-      <label class="font-weight-medium mb-1">Password</label>
-      <v-text-field v-model="password" variant="outlined" type="password" hide-details color="primary" required></v-text-field>
-    </v-col>
-    <v-col cols="12">
       <label class="font-weight-medium mb-1">Phone</label>
       <v-text-field v-model="phone" variant="outlined" type="phone" hide-details color="primary" required></v-text-field>
-    </v-col>
-    <v-col cols="12">
-      <label class="font-weight-medium mb-1">Parents Phone</label>
-      <v-text-field v-model="parents_phone" variant="outlined" type="parents_phone" hide-details color="primary" required></v-text-field>
     </v-col>
     <v-col cols="12">
       <label class="font-weight-medium mb-1">Select Role</label>
@@ -48,6 +40,7 @@
   </v-row>
 </template>
 
+
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
@@ -55,9 +48,7 @@ import { useRouter } from 'vue-router';
 
 const name = ref('');
 const email = ref('');
-const password = ref('');
 const phone = ref('');
-const parents_phone = ref('');
 const selectedRole = ref<{ role_id: string, role: string } | null>(null);
 const roles = ref<Array<{ role_id: string, role: string }>>([]);
 const menuOpen = ref(false);
@@ -70,7 +61,9 @@ const fetchRoles = async () => {
   try {
     const response = await axios.get('http://localhost:3002/api/getRoles');
     if (response.data && response.data.roles) {
-      roles.value = response.data.roles;
+      roles.value = response.data.roles.filter(role =>
+        ['admin', 'super admin'].includes(role.role.toLowerCase())
+      );
     } else {
       setAlert('Unable to fetch roles', 'alert-danger');
     }
@@ -89,10 +82,10 @@ const signUp = async () => {
   const emailPattern = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
   const phonePattern = /^\d{10}$/;
 
-  // if (!name.value || !email.value || !password.value || !selectedRole.value) {
-  //   setAlert('All fields are required', 'alert-danger');
-  //   return;
-  // }
+  if (!name.value || !email.value || !selectedRole.value) {
+    setAlert('All fields are required', 'alert-danger');
+    return;
+  }
 
   if (!emailPattern.test(email.value)) {
     setAlert('Please enter a valid email address.', 'alert-danger');
@@ -104,39 +97,27 @@ const signUp = async () => {
     return;
   }
 
-  if (parents_phone.value && !phonePattern.test(parents_phone.value)) {
-    setAlert('Parent\'s phone number must be exactly 10 digits.', 'alert-danger');
-    return;
-  }
-
   try {
     const response = await axios.post('http://localhost:3002/api/register', {
       user_name: name.value,
       user_email: email.value,
-      password: password.value,
       phone: phone.value,
-      parents_phone: parents_phone.value,
       role: selectedRole.value.role
     });
 
     if (response.data.status === 'success') {
-      setAlert('Registration successful!', 'alert-success');
-      localStorage.setItem('token', response.data.token);
-      localStorage.setItem('role_id', response.data.role_id);
+      setAlert('User created successfully and password setup email sent!', 'alert-success');
       setTimeout(() => {
-        router.push('/');
+        router.push('/'); // Redirect to the desired page after success
       }, 2000); // Redirect after 2 seconds
-    } else if (response.data.status === 'error' && response.data.message.includes('email already exists')) {
-      setAlert('Email already exists. Please use a different email.', 'alert-danger');
     } else {
       setAlert(response.data.message, 'alert-danger');
     }
   } catch (error) {
-    setAlert('Unable to register. Please try again later.', 'alert-danger');
-    console.error('Error registering user:', error);
+    setAlert('Unable to create user. Please try again later.', 'alert-danger');
+    console.error('Error creating user:', error);
   }
 };
-
 
 const setAlert = (message: string, type: string) => {
   alertMessage.value = message;

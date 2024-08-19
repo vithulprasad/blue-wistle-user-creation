@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue';
 import axios from 'axios';
 
+const name = ref('');
 const email = ref('');
 const phone = ref('');
 const parents_phone = ref('');
@@ -22,7 +23,7 @@ const sectionPattern = /^[A-Za-z]$/;
 const classOptions = [6, 7, 8, 9, 10, 11, 12];
 
 const validateForm = () => {
-  if (!email.value || !phone.value || !parents_phone.value || !student_class.value || !section.value || !dob.value || !gender.value || !selectedSchool.value) {
+  if (!name.value || !email.value || !phone.value || !parents_phone.value || !student_class.value || !section.value || !dob.value || !gender.value || !selectedSchool.value) {
     setAlert('All fields are required.', 'alert-danger');
     return false;
   }
@@ -55,6 +56,7 @@ const setAlert = (message, type) => {
 };
 
 const clearFormFields = () => {
+  name.value = '';
   email.value = '';
   phone.value = '';
   parents_phone.value = '';
@@ -71,15 +73,16 @@ const signUp = async () => {
   }
 
   try {
-    const response = await axios.post('http://localhost:3002/api/addStudentDetails', {
-      student_email: email.value,
-      student_phone: phone.value,
+    const response = await axios.post('http://localhost:3002/api/addStudent', {
+      user_name: name.value,
+      user_email: email.value,
+      phone: phone.value,
       parents_phone: parents_phone.value,
       school_id: selectedSchool.value.school_id,
       student_class: student_class.value,
-      student_section: section.value,
-      student_dob: dob.value,
-      student_gender: gender.value
+      section: section.value,
+      dob: dob.value,
+      gender: gender.value,
     });
 
     setAlert(response.data.message, 'alert-success');
@@ -124,6 +127,10 @@ definePageMeta({
               <center><h4>Student Registration</h4></center>
               <v-row class="d-flex mb-3">
                 <!-- Email and Phone -->
+                <v-col cols="12" md="6">
+                  <label class="font-weight-medium">Name</label>
+                  <v-text-field v-model="name" variant="outlined" type="text" hide-details color="primary" required />
+                </v-col>
                 <v-col cols="12" md="6">
                   <label class="font-weight-medium">Email Address</label>
                   <v-text-field v-model="email" variant="outlined" type="email" hide-details color="primary" required />

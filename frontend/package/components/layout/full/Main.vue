@@ -2,12 +2,6 @@
 import { ref, shallowRef, onMounted } from 'vue';
 import axios from 'axios';
 import { Menu2Icon } from 'vue-tabler-icons';
-// import LayoutFullLogo from './components/LayoutFullLogo.vue';
-// import LayoutFullVerticalSidebarNavGroup from './components/NavGroup/index.vue';
-// import LayoutFullVerticalSidebarNavItem from './components/NavItem/index.vue';
-// import LayoutFullVerticalHeaderNotificationDD from './components/LayoutFullVerticalHeaderNotificationDD.vue';
-// import LayoutFullVerticalHeaderProfileDD from './components/LayoutFullVerticalHeaderProfileDD.vue';
-// import LayoutFullVerticalSidebarExtraBox from './components/LayoutFullVerticalSidebarExtraBox.vue';
 
 interface menu {
   header?: string;
@@ -78,7 +72,6 @@ onMounted(() => {
       <LayoutFullLogo />
     </div>
     <div>
-      <perfect-scrollbar class="scrollnavbar">
         <v-list class="pa-6">
           <template v-for="(item, i) in sidebarMenu" :key="i">
             <LayoutFullVerticalSidebarNavGroup :item="item" v-if="item.header" />
@@ -88,7 +81,6 @@ onMounted(() => {
         <div class="pa-4 sidebar-extra-box">
           <LayoutFullVerticalSidebarExtraBox />
         </div>
-      </perfect-scrollbar>
     </div>
   </v-navigation-drawer>
   <v-app-bar elevation="0" height="70">
@@ -107,9 +99,25 @@ onMounted(() => {
 </template>
 
 <style scoped>
+.leftSidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-height: 100vh;
+}
+
+.scrollnavbar {
+  flex-grow: 1;
+  overflow-y: auto; 
+}
+
+.pa-4 {
+  padding: 1rem;
+}
+
 .sidebar-extra-box {
   padding: 1rem;
-  position: absolute;
+  /* position: absolute; */
   bottom: 0;
   width: 100%;
 }

@@ -20,9 +20,6 @@ const db = require("./models/index.js");
 const schoolManagementRouter = require("./routes/schoolManagementRoutes.js");
 app.use("/api", schoolManagementRouter);
 
-const productManagementRouter = require("./routes/productManagmentRoutes.js");
-app.use("/api", productManagementRouter)
-
 // user routers
 const usersRouter = require("./routes/userRoutes.js");
 app.use("/api", usersRouter);

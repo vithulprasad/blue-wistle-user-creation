@@ -61,12 +61,7 @@ db.roles = require("./rolesModel.js")(
   DataTypes
 );
 
-db.mentors_speakers_details = require("./mentorsSpeakersDetails.js")(
-  sequelize,
-  DataTypes
-);
-
-db.students = require("./studentsModel.js")(
+db.user_details = require("./userDetailsModel.js")(
   sequelize,
   DataTypes
 );
