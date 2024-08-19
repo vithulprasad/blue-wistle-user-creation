@@ -9,18 +9,23 @@ import axios from "axios";
 
 const email = ref("");
 const message = ref("");
+const loading = ref(false); 
 
 const sendResetLink = async () => {
+  loading.value = true; 
+  message.value = ""; 
+
   try {
     const response = await axios.post(
       "http://localhost:3002/api/forgot-password",
       { user_email: email.value }
     );
-    message.value = response.data;
-    message.value = "";
+    message.value = "Password reset email sent successfully!";
   } catch (error) {
     message.value = "Error sending reset link";
     console.error(error);
+  } finally {
+    loading.value = false; 
   }
 };
 </script>
@@ -54,9 +59,14 @@ const sendResetLink = async () => {
                   type="submit"
                   color="primary"
                   class="btn btn-primary"
-                  size="large" block flat
-                  >Send Reset Link</v-btn
+                  size="large"
+                  block
+                  flat
+                  :loading="loading" 
+                  :disabled="loading"
                 >
+                  Send Reset Link
+                </v-btn>
               </form>
               <p v-if="message" class="mt-3">{{ message }}</p>
               <h6
@@ -66,8 +76,8 @@ const sendResetLink = async () => {
                   to="/auth/login"
                   class="text-primary text-decoration-none text-body-1 opacity-1 font-weight-medium pl-2 mt-6"
                 >
-                  Back to Login</NuxtLink
-                >
+                  Back to Login
+                </NuxtLink>
               </h6>
             </v-card-item>
           </v-card>
@@ -77,10 +87,3 @@ const sendResetLink = async () => {
   </div>
 </template>
 
-<style scoped>
-.container {
-  max-width: 500px;
-  margin: auto;
-  padding-top: 50px;
-}
-</style>

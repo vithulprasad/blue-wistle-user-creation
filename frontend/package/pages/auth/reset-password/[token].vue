@@ -75,6 +75,16 @@ const resetPassword = async () => {
               <v-alert v-if="message" type="info" class="mt-3">
                 {{ message }}
               </v-alert>
+              <h6
+                class="text-h6 text-muted font-weight-medium d-flex justify-center align-center mt-3"
+              >
+                <NuxtLink
+                  to="/auth/login"
+                  class="text-primary text-decoration-none text-body-1 opacity-1 font-weight-medium pl-2 mt-6"
+                >
+                  Back to Login</NuxtLink
+                >
+              </h6>
             </v-card-item>
           </v-card>
         </v-col>
