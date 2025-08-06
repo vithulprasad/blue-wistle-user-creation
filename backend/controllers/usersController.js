@@ -52,7 +52,7 @@ const createUser = async (req, res) => {
 
     // Create a link for the user to set their password
     const passwordSetupLink = `http://localhost:3000/auth/set-password/${token}`;
-    console.log(passwordSetupLink);
+    console.log(passwordSetupLink,'ijdifjidfjidfjid', process.env.EMAIL_FROM);
 
     const mailOptions = {
       from: process.env.EMAIL_FROM,
@@ -77,6 +77,7 @@ const createUser = async (req, res) => {
     });
   } catch (error) {
     // Handle errors and send an appropriate response
+    console.log(error.message)
     res.status(500).send({ message: "Error saving user data", error });
   }
 };

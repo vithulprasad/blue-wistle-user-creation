@@ -2,7 +2,6 @@ const usersController = require("../controllers/usersController");
 
 // router
 const usersRouter = require("express").Router();
-
 usersRouter.post("/register", usersController.createUser);
 usersRouter.post("/login", usersController.userLogin);
 usersRouter.get("/user-profile", usersController.getUser);
